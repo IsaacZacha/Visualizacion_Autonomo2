@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Storytelling interactivo sobre la evolución del Seguro Social Campesino de Ecuador entre enero y julio de 2021.">
+  <title>Entre cobertura y sostenibilidad | SSC 2021</title>
+  <link rel="preconnect" href="https://cdn.plot.ly">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <noscript>Esta experiencia requiere JavaScript para mostrar la navegación y los gráficos interactivos.</noscript>
+
+  <header class="topbar">
+    <button class="brand" data-go="0" aria-label="Volver a la portada">
+      <span class="brand-mark">SSC</span>
+      <span>Storytelling 2021</span>
+    </button>
+    <div class="topbar-center">
+      <span id="panelCounter">01 / 12</span>
+      <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-button" id="prevBtn" aria-label="Panel anterior">←</button>
+      <button class="icon-button" id="nextBtn" aria-label="Panel siguiente">→</button>
+      <button class="icon-button" id="menuBtn" aria-label="Abrir índice">☰</button>
+    </div>
+  </header>
+
+  <aside class="chapter-menu" id="chapterMenu" aria-label="Índice de secciones">
+    <div class="menu-head">
+      <strong>Índice de la historia</strong>
+      <button class="icon-button" id="closeMenu" aria-label="Cerrar índice">×</button>
+    </div>
+    <nav id="chapterLinks"></nav>
+  </aside>
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+
+  <main class="horizontal-story" id="story">
+    <section class="panel cover-panel" data-title="Portada">
+      <div class="panel-inner cover-grid">
+        <div class="eyebrow">Categoría A · Web interactiva con scroll horizontal</div>
+        <div class="cover-copy">
+          <p class="kicker">Seguro Social Campesino · Ecuador</p>
+          <h1>Entre cobertura<br><span>y sostenibilidad</span></h1>
+          <p class="lead">Cómo cambió la población protegida entre enero y julio de 2021, qué territorios explican la variación y qué ocurrió con la composición familiar.</p>
+          <div class="tag-row">
+            <span>Plotly.js</span><span>GSAP</span><span>HTML + CSS + JS</span>
+          </div>
+          <button class="primary-button" data-go="1">Comenzar historia <span>→</span></button>
+        </div>
+        <div class="hero-kpis" aria-label="Indicadores principales">
+          <article class="hero-card">
+            <span>Cobertura en julio</span>
+            <strong class="counter" data-value="1061562">0</strong>
+            <small>personas registradas</small>
+          </article>
+          <article class="hero-card negative">
+            <span>Cambio enero–julio</span>
+            <strong class="counter" data-value="-18589">0</strong>
+            <small>−1,72 %</small>
+          </article>
+          <article class="hero-card">
+            <span>Alcance territorial</span>
+            <strong><span class="counter" data-value="24">0</span> / <span class="counter" data-value="214">0</span></strong>
+            <small>provincias / cantones</small>
+          </article>
+        </div>
+        <div class="scroll-hint">Rueda del mouse, flechas o desliza <span>→</span></div>
+      </div>
+    </section>
+
+    <section class="panel" data-title="Contexto">
+      <div class="panel-inner">
+        <div class="section-number">01 · Contexto</div>
+        <div class="two-column">
+          <div>
+            <h2>Una cobertura nacional que parece estable… <span>hasta mirar su composición.</span></h2>
+            <p class="lead compact">El dataset contiene conteos agregados por zona, provincia, cantón, género, relación con el jefe cotizante y mes.</p>
+            <div class="question-card">
+              <span>Pregunta guía</span>
+              <strong>¿Cómo cambió la cobertura, dónde se concentró el cambio y qué estructura familiar explica la tendencia?</strong>
+            </div>
+            <p class="note">Los registros son agregados. La visualización describe variaciones de composición, no trayectorias individuales ni causas.</p>
+          </div>
+          <div class="profile-grid">
+            <article><strong>7.704</strong><span>filas agregadas</span></article>
+            <article><strong>7</strong><span>meses</span></article>
+            <article><strong>24</strong><span>provincias</span></article>
+            <article><strong>214</strong><span>pares provincia–cantón</span></article>
+            <article><strong>18</strong><span>relaciones familiares</span></article>
+            <article><strong>2</strong><span>géneros reportados</span></article>
+            <div class="data-grain">
+              <span>Zona</span><i>→</i><span>Provincia</span><i>→</i><span>Cantón</span><i>→</i><span>Género</span><i>→</i><span>Relación</span><i>→</i><span>Mes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-title="Objetivos">
+      <div class="panel-inner">
+        <div class="section-number">02 · Objetivos medibles</div>
+        <h2>La historia avanza de lo general <span>a lo específico.</span></h2>
+        <div class="objectives-grid">
+          <article><b>01</b><h3>Medir</h3><p>Cuantificar la variación nacional mensual y acumulada entre enero y julio.</p></article>
+          <article><b>02</b><h3>Localizar</h3><p>Identificar provincias y cantones que explican aumentos, descensos y concentración.</p></article>
+          <article><b>03</b><h3>Descomponer</h3><p>Comparar jefes cotizantes y dependientes para entender el cambio de estructura.</p></article>
+          <article><b>04</b><h3>Contrastar</h3><p>Examinar diferencias por género y relación familiar con filtros territoriales.</p></article>
+        </div>
+        <div class="reading-path">
+          <span>Total nacional</span><i>→</i><span>Provincias</span><i>→</i><span>Composición</span><i>→</i><span>Género</span><i>→</i><span>Cantones</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" data-title="Hallazgo 1 · Tendencia" data-chart="trend">
+      <div class="panel-inner">
+        <div class="section-number">03 · Hallazgo 1</div>
+        <div class="finding-head">
+          <div>
+            <h2>La cobertura bajó <span>en cada transición mensual.</span></h2>
+            <p>El total pasó de <strong>1.080.151</strong> a <strong>1.061.562</strong>: una contracción de <strong>18.589 personas (−1,72 %)</strong>. La mayor caída ocurrió entre febrero y marzo: <strong>−4.920</strong>.</p>
+          </div>
+          <div class="finding-number negative">−18.589<small>personas</small></div>
+        </div>
+        <div class="chart-controls">
+          <label>Vista
+            <select id="trendMode">
+              <option value="absolute">Total con escala ampliada</option>
+              <option value="index">Índice (enero = 100)</option>
+              <option value="change">Cambio acumulado</option>
+            </select>
+          </label>
+          <button class="secondary-button" id="replayTrend">▶ Repetir animación</button>
+          <span class="scale-note">La escala se ajusta al rango observado para hacer visible la diferencia.</span>
+        </div>
+        <div class="chart-grid trend-grid">
+          <div class="chart-card">
+            <div class="chart-title"><strong>Tendencia nacional</strong><span id="trendSubtitle">Conteo mensual</span></div>
+            <div id="nationalTrend" class="plot"></div>
+          </div>
+          <div class="chart-card compact-card">
+            <div class="chart-title"><strong>Variación mes a mes</strong><span>Todos los cambios son negativos</span></div>
+            <div id="monthlyDelta" class="plot"></div>
+          </div>
+        </div>
+        <div class="insight-strip">
+          <article><span>Qué significa</span><p>No hubo recuperación dentro del periodo; el descenso fue persistente, aunque moderado.</p></article>
+          <article><span>Decisión sugerida</span><p>Implementar alertas mensuales y separar las bajas de dependientes frente a las altas de cotizantes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel map-panel" data-title="Hallazgo 2 · Mapa" data-chart="map">
+      <div class="panel-inner">
+        <div class="section-number">04 · Hallazgo 2</div>
+        <div class="finding-head map-heading">
+          <div>
+            <h2>El descenso fue nacional, <span>pero no uniforme.</span></h2>
+            <p><strong>22 de 24 provincias</strong> bajaron. Los Ríos creció <strong>+1.691</strong>, Pichincha <strong>+295</strong> y Manabí registró la mayor pérdida absoluta: <strong>−6.157</strong>.</p>
+          </div>
+          <div class="finding-number">22 / 24<small>provincias bajaron</small></div>
+        </div>
+        <div class="map-layout">
+          <div class="chart-card map-card">
+            <div class="chart-controls map-controls">
+              <label>Métrica
+                <select id="mapMetric">
+                  <option value="change">Cambio desde enero</option>
+                  <option value="pct">Cambio porcentual</option>
+                  <option value="total">Cobertura total</option>
+                </select>
+              </label>
+              <label>Mes
+                <select id="mapMonth"></select>
+              </label>
+              <span class="interaction-hint">Haz clic en una provincia</span>
+            </div>
+            <div id="provinceMap" class="plot map-plot"></div>
+            <div id="mapStatus" class="map-status">Cargando límites provinciales…</div>
+          </div>
+          <aside class="province-detail">
+            <div class="detail-head">
+              <div>
+                <span>Provincia seleccionada</span>
+                <h3 id="selectedProvinceName">Manabí</h3>
+              </div>
+              <strong id="selectedProvinceDelta" class="negative">−6.157</strong>
+            </div>
+            <div class="detail-kpis">
+              <article><span>Enero</span><strong id="provinceJan">315.224</strong></article>
+              <article><span>Julio</span><strong id="provinceJul">309.067</strong></article>
+              <article><span>Variación</span><strong id="provincePct">−1,95 %</strong></article>
+            </div>
+            <div id="provinceTrend" class="mini-plot"></div>
+            <div class="detail-split">
+              <div id="provinceGender" class="mini-plot"></div>
+              <div id="provinceCantons" class="mini-plot"></div>
+            </div>
+          </aside>
+        </div>
+        <p class="source-note">Mapa coroplético: color divergente centrado en cero para que aumentos y descensos se distingan claramente.</p>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" data-title="Explorador territorial" data-chart="territory">
+      <div class="panel-inner">
+        <div class="section-number">05 · Comparación territorial</div>
+        <div class="finding-head">
+          <div>
+            <h2>El tamaño y la dirección del cambio <span>cuentan historias distintas.</span></h2>
+            <p>Manabí concentra <strong>29,11 %</strong> de la cobertura de julio. Las tres provincias principales reúnen <strong>49,76 %</strong>, pero el crecimiento se concentra en Los Ríos y Pichincha.</p>
+          </div>
+          <div class="finding-number">49,76 %<small>en las 3 mayores</small></div>
+        </div>
+        <div class="chart-controls">
+          <label>Heatmap
+            <select id="heatMetric">
+              <option value="pct">Variación mensual (%)</option>
+              <option value="abs">Variación mensual (personas)</option>
+            </select>
+          </label>
+          <span class="interaction-hint">Haz clic en un punto o una fila para sincronizar la provincia.</span>
+        </div>
+        <div class="chart-grid territory-grid">
+          <div class="chart-card">
+            <div class="chart-title"><strong>Matriz tamaño–cambio</strong><span>Burbuja = cobertura de julio</span></div>
+            <div id="provinceBubble" class="plot"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title"><strong>Heatmap de variación mensual</strong><span>Escala divergente centrada en cero</span></div>
+            <div id="provinceHeatmap" class="plot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" data-title="Hallazgo 3 · Composición" data-chart="composition">
+      <div class="panel-inner">
+        <div class="section-number">06 · Hallazgo 3</div>
+        <div class="finding-head">
+          <div>
+            <h2>Más jefes cotizantes, <span>menos dependientes.</span></h2>
+            <p>Los jefes aumentaron <strong>+2.371 (+0,54 %)</strong>; los dependientes disminuyeron <strong>−20.960 (−3,27 %)</strong>. La razón pasó de <strong>1,454</strong> a <strong>1,399</strong> dependientes por jefe.</p>
+          </div>
+          <div class="finding-number positive">+2.371<small>jefes cotizantes</small></div>
+        </div>
+        <div class="chart-controls">
+          <label>Ámbito
+            <select id="compositionScope"></select>
+          </label>
+          <label>Descomposición
+            <select id="waterfallMode">
+              <option value="absolute">Personas</option>
+              <option value="pct">% respecto a enero</option>
+            </select>
+          </label>
+          <span class="scale-note">Las series de roles se muestran como índice para comparar cambios relativos.</span>
+        </div>
+        <div class="chart-grid composition-grid">
+          <div class="chart-card">
+            <div class="chart-title"><strong>Jefes vs. dependientes</strong><span>Índice enero = 100</span></div>
+            <div id="rolesTrend" class="plot"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title"><strong>Qué relaciones explican el cambio</strong><span>Waterfall enero–julio</span></div>
+            <div id="relationWaterfall" class="plot"></div>
+          </div>
+        </div>
+        <div class="insight-strip">
+          <article><span>Qué significa</span><p>La reducción total proviene de la población dependiente, no del núcleo cotizante.</p></article>
+          <article><span>Decisión sugerida</span><p>Monitorear cobertura familiar y sostenibilidad financiera como indicadores separados.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" data-title="Hallazgo 4 · Género" data-chart="gender">
+      <div class="panel-inner">
+        <div class="section-number">07 · Hallazgo 4</div>
+        <div class="finding-head">
+          <div>
+            <h2>La mayoría femenina convive con <span>roles muy asimétricos.</span></h2>
+            <p>En julio, las mujeres representaron <strong>53,37 %</strong> del total. Fueron <strong>97,84 %</strong> de convivientes, pero solo <strong>39,25 %</strong> de jefes cotizantes.</p>
+          </div>
+          <div class="finding-number">53,37 %<small>mujeres en julio</small></div>
+        </div>
+        <div class="chart-controls">
+          <label>Ámbito
+            <select id="genderScope"></select>
+          </label>
+          <label>Mes
+            <select id="genderMonth"></select>
+          </label>
+          <label>Vista
+            <select id="genderMode">
+              <option value="share">Participación (%)</option>
+              <option value="count">Conteo</option>
+            </select>
+          </label>
+        </div>
+        <div class="chart-grid gender-grid">
+          <div class="chart-card">
+            <div class="chart-title"><strong>Perfil por relación familiar</strong><span>Mujeres a la izquierda · hombres a la derecha</span></div>
+            <div id="genderDiverging" class="plot"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title"><strong>Flujo de composición</strong><span>Género → grupo de rol → relación</span></div>
+            <div id="compositionSankey" class="plot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" data-title="Hallazgo 5 · Cantones" data-chart="cantons">
+      <div class="panel-inner">
+        <div class="section-number">08 · Hallazgo 5</div>
+        <div class="finding-head">
+          <div>
+            <h2>El contraste se vuelve más claro <span>al llegar al cantón.</span></h2>
+            <p><strong>181 cantones</strong> disminuyeron, <strong>30</strong> crecieron y <strong>3</strong> no cambiaron. Babahoyo lideró el aumento (<strong>+951</strong>) y El Carmen la pérdida (<strong>−962</strong>).</p>
+          </div>
+          <div class="finding-number negative">181<small>cantones bajaron</small></div>
+        </div>
+        <div class="chart-controls canton-controls">
+          <label>Provincia
+            <select id="cantonProvince">
+              <option value="ALL">Todo Ecuador</option>
+            </select>
+          </label>
+          <label>Métrica
+            <select id="cantonMetric">
+              <option value="change">Cambio absoluto</option>
+              <option value="pct">Cambio porcentual</option>
+            </select>
+          </label>
+          <label>Extremos
+            <select id="cantonCount">
+              <option value="6">6 + 6</option>
+              <option value="10" selected>10 + 10</option>
+              <option value="15">15 + 15</option>
+            </select>
+          </label>
+          <input id="cantonSearch" type="search" placeholder="Buscar cantón…" aria-label="Buscar cantón">
+        </div>
+        <div class="canton-layout">
+          <div class="chart-card">
+            <div class="chart-title"><strong>Extremos cantonales</strong><span id="cantonChartSubtitle">Cambio enero–julio</span></div>
+            <div id="cantonExtremes" class="plot large-plot"></div>
+          </div>
+          <aside class="canton-result" id="cantonResult">
+            <span>Detalle del cantón</span>
+            <h3>Selecciona una barra o escribe un nombre</h3>
+            <div class="detail-kpis">
+              <article><span>Enero</span><strong>—</strong></article>
+              <article><span>Julio</span><strong>—</strong></article>
+              <article><span>Variación</span><strong>—</strong></article>
+            </div>
+            <div id="cantonTrend" class="mini-plot"></div>
+          </aside>
+        </div>
+        <div class="insight-strip">
+          <article><span>Qué significa</span><p>Los promedios provinciales ocultan focos locales de crecimiento o deterioro.</p></article>
+          <article><span>Decisión sugerida</span><p>Usar el ranking cantonal como lista de priorización para validación administrativa y análisis cualitativo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-title="Conclusiones">
+      <div class="panel-inner">
+        <div class="section-number">09 · Conclusiones</div>
+        <h2>La cobertura se contrajo, <span>pero el núcleo cotizante creció.</span></h2>
+        <div class="conclusion-grid">
+          <article><b>01</b><h3>Medir</h3><p>La cobertura nacional disminuyó 1,72 % y no presentó recuperación mensual.</p></article>
+          <article><b>02</b><h3>Localizar</h3><p>La caída alcanzó 22 provincias; Manabí explicó la mayor pérdida y Los Ríos el mayor crecimiento.</p></article>
+          <article><b>03</b><h3>Descomponer</h3><p>Los jefes aumentaron, mientras los dependientes explicaron más que toda la reducción neta.</p></article>
+          <article><b>04</b><h3>Contrastar</h3><p>La mayoría femenina coexistió con fuertes diferencias de rol entre jefatura y dependencia.</p></article>
+        </div>
+        <div class="central-answer">
+          <span>Respuesta central</span>
+          <strong>El reto no es solo recuperar volumen: es comprender por qué disminuye la cobertura dependiente y por qué el cambio se concentra en territorios específicos.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-title="Recomendaciones">
+      <div class="panel-inner">
+        <div class="section-number">10 · Recomendaciones y mejoras futuras</div>
+        <h2>De la visualización <span>a la acción.</span></h2>
+        <div class="recommendation-grid">
+          <article><b>01</b><h3>Alerta territorial mensual</h3><p>Marcar provincias y cantones con descensos consecutivos y cambios superiores a un umbral definido.</p></article>
+          <article><b>02</b><h3>Separar cobertura y sostenibilidad</h3><p>Monitorear jefes, dependientes, razón dependientes/jefe y aporte estimado como KPIs distintos.</p></article>
+          <article><b>03</b><h3>Investigar causas</h3><p>Complementar con altas, bajas, edad, motivo de salida y series de más años; estos conteos no permiten inferir causalidad.</p></article>
+          <article><b>04</b><h3>Fortalecer la calidad geográfica</h3><p>Incorporar códigos oficiales y validar límites administrativos para mantener el mapa actualizado.</p></article>
+        </div>
+        <div class="future-data">
+          <span>Próxima iteración sugerida</span>
+          <div><i>Serie histórica</i><i>Edad</i><i>Altas y bajas</i><i>Motivo de salida</i><i>Códigos geográficos</i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel credits-panel" data-title="Créditos">
+      <div class="panel-inner">
+        <div class="section-number">11 · Créditos y metodología</div>
+        <h2>Visualización de Datos · <span>IS-604</span></h2>
+        <div class="credits-grid">
+          <article><span>Institución</span><strong>Universidad Laica Eloy Alfaro de Manabí</strong></article>
+          <article><span>Carrera</span><strong>Ingeniería de Software</strong></article>
+          <article><span>Docente</span><strong>Legarda Albiño Anthony Christopher, Mgs.</strong></article>
+          <article><span>Integrantes</span><strong>Isaac Zacharias · Renato Capa · Andy Pasmiño</strong></article>
+          <article><span>Dataset</span><strong>ssc_ase_2021_julio1.csv</strong></article>
+          <article><span>Herramientas</span><strong>Plotly.js · GSAP · HTML · CSS · JavaScript</strong></article>
+          <article><span>Cartografía</span><strong>GeoJSON de provincias de Ecuador · pabl-o-ce/Ecuador-geoJSON (MIT)</strong></article>
+          <article><span>Período</span><strong>2026-1</strong></article>
+        </div>
+        <div class="credits-footer">
+          <p>Los gráficos permiten hover, zoom, filtros, selección territorial, cambio de métrica y sincronización entre vistas.</p>
+          <button class="primary-button" data-go="0">Volver al inicio ↺</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="panel-dots" id="panelDots" aria-label="Navegación por paneles"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="data/data.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/charts/trend.js"></script>
+  <script src="assets/js/charts/map.js"></script>
+  <script src="assets/js/charts/territory.js"></script>
+  <script src="assets/js/charts/composition.js"></script>
+  <script src="assets/js/charts/gender.js"></script>
+  <script src="assets/js/charts/cantons.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
